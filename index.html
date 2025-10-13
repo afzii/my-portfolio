@@ -1,11 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-</head>
-<body>
-    <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="1400" height="1000" src="https://embed.figma.com/proto/gnmpvwwnWbgK54vErZLqfQ/My-Portfolio?page-id=0%3A1&node-id=1-2&viewport=394%2C353%2C0.06&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2&embed-host=share" allowfullscreen></iframe>
-</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HOS Logs Overview • Redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-title">FREIGHTELD</span>
+        </div>
+        <nav class="nav">
+          <div class="nav-section">Organization</div>
+          <a class="nav-link" href="#">Company</a>
+          <a class="nav-link" href="#">Fleet Users</a>
+          <a class="nav-link" href="#">Drivers</a>
+          <a class="nav-link" href="#">Equipment</a>
+
+          <div class="nav-section">Operations</div>
+          <a class="nav-link" href="#">Fleet View</a>
+          <a class="nav-link active" href="#">Safety &amp; Compliance</a>
+          <a class="nav-link" href="#">Alerts</a>
+
+          <div class="nav-section">Admin</div>
+          <a class="nav-link" href="#">Driver App</a>
+          <a class="nav-link" href="#">Billing</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="header">
+          <div class="title-group">
+            <h1>HOS Logs Overview</h1>
+          </div>
+          <div class="header-actions">
+            <div class="search">
+              <input type="text" placeholder="Search by Driver, Truck, or Date" />
+            </div>
+            <select class="filter">
+              <option>All</option>
+              <option>Compliant</option>
+              <option>Warning</option>
+              <option>Violation</option>
+            </select>
+            <button class="button ghost" id="refresh-btn">⟳ Refresh Data</button>
+          </div>
+        </header>
+
+        <section class="metrics">
+          <div class="metric-card" data-type="drive">
+            <div class="progress" style="--value:0.42; --accent: #16a34a">
+              <div class="progress-center">
+                <span class="hours">2.5h</span>
+              </div>
+            </div>
+            <div class="metric-info">
+              <div class="metric-title">Drive Time Left</div>
+              <div class="metric-sub">2h 43m remaining</div>
+            </div>
+          </div>
+
+          <div class="metric-card" data-type="shift">
+            <div class="progress" style="--value:0.59; --accent: #f59e0b">
+              <div class="progress-center">
+                <span class="hours">4.2h</span>
+              </div>
+            </div>
+            <div class="metric-info">
+              <div class="metric-title">Shift Time Left</div>
+              <div class="metric-sub">4h 12m remaining</div>
+            </div>
+          </div>
+
+          <div class="metric-card" data-type="cycle">
+            <div class="progress" style="--value:0.75; --accent: #3b82f6">
+              <div class="progress-center">
+                <span class="hours">18h</span>
+              </div>
+            </div>
+            <div class="metric-info">
+              <div class="metric-title">Cycle Time Left</div>
+              <div class="metric-sub">18h 30m remaining</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Driver HOS Summary</h2>
+              <div class="muted">Updated 1m ago</div>
+            </div>
+          </div>
+
+          <div class="table">
+            <div class="table-row table-head">
+              <div>Driver</div>
+              <div>Truck</div>
+              <div>Hours Driven</div>
+              <div>Remaining</div>
+              <div>Status</div>
+              <div class="right">Action</div>
+            </div>
+
+            <div class="table-row">
+              <div class="driver">
+                <div class="avatar" data-letters="MA"></div>
+                <div class="name">Mohamed A.</div>
+              </div>
+              <div>#112 Freightliner</div>
+              <div>8.5h</div>
+              <div>2.5h</div>
+              <div><span class="chip success">Compliant</span></div>
+              <div class="right"><button class="link" data-expand="driver-1">Expand</button></div>
+            </div>
+
+            <div class="table-row">
+              <div class="driver">
+                <div class="avatar" data-letters="AK"></div>
+                <div class="name">Abdi K.</div>
+              </div>
+              <div>#214 Volvo</div>
+              <div>10.8h</div>
+              <div>0h</div>
+              <div><span class="chip warn">Warning</span></div>
+              <div class="right"><button class="link" data-expand="driver-2">Expand</button></div>
+            </div>
+
+            <div class="table-row">
+              <div class="driver">
+                <div class="avatar" data-letters="OH"></div>
+                <div class="name">Omar H.</div>
+              </div>
+              <div>#341 Cascadia</div>
+              <div>11.3h</div>
+              <div>—</div>
+              <div><span class="chip danger">Violation</span></div>
+              <div class="right"><button class="link" data-expand="driver-3">Expand</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="driver-detail" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2>Sam Sara — Mon, May 23</h2>
+              <div class="muted">Certified on 05/23/2025 at 4:04 PM</div>
+            </div>
+            <button class="button" id="edit-day">Edit</button>
+          </div>
+
+          <div class="timeline">
+            <aside class="legend">
+              <div class="legend-row"><span class="dot off"></span> OFF</div>
+              <div class="legend-row"><span class="dot sb"></span> SB</div>
+              <div class="legend-row"><span class="dot dr"></span> D</div>
+              <div class="legend-row"><span class="dot on"></span> ON</div>
+            </aside>
+
+            <div class="timeline-track">
+              <div class="hours-grid">
+                <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+              </div>
+              <div class="status-lanes">
+                <div class="lane off"></div>
+                <div class="lane sb"></div>
+                <div class="lane dr"></div>
+                <div class="lane on"></div>
+              </div>
+              <div class="segments" aria-label="duty segments">
+                <!-- Example segments: left in % for simplicity -->
+                <div class="segment off" style="left:0%;width:8%"></div>
+                <div class="segment on" style="left:8%;width:5%"></div>
+                <div class="segment dr" style="left:13%;width:12%"></div>
+                <div class="segment sb" style="left:25%;width:9%"></div>
+                <div class="segment dr" style="left:34%;width:18%"></div>
+                <div class="segment on" style="left:52%;width:6%"></div>
+                <div class="segment dr" style="left:58%;width:16%"></div>
+                <div class="segment off" style="left:74%;width:26%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="events">
+            <div class="event-row">
+              <div class="time">3:15:49 AM CDT</div>
+              <div class="duration">8m 7s</div>
+              <div class="state"><span class="chip on">ON DUTY</span></div>
+              <div class="loc">FD325 — 576,917 mi — 1.2 mi S Sawmrber, Rainbow FARGT (Overthe)</div>
+              <div class="actions"><button class="button ghost">Edit</button></div>
+            </div>
+            <div class="event-row">
+              <div class="time">3:26:35 AM CDT</div>
+              <div class="duration">11m 52s</div>
+              <div class="state"><span class="chip dr">DRIVING (ELD)</span></div>
+              <div class="loc">FD325 — 576,917 mi — 1.9 mi E Sawmrber, Rainbow FARGT (Overthe)</div>
+              <div class="actions"><button class="button ghost">Remark</button></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
